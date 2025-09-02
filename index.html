@@ -246,6 +246,44 @@
             color: #333;
         }
 
+        .room-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 15px; /* space between buttons */
+        }
+
+        .room-actions button {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px; /* rounded buttons */
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        /* Availability Button */
+        .room-actions .availability {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            color: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        .room-actions .availability:hover {
+            background: linear-gradient(135deg, #1c5985, #2471a3);
+            transform: translateY(-2px);
+        }
+
+        /* Book Now Button */
+        .room-actions .book-now {
+            background: linear-gradient(135deg, #e67e22, #f39c12);
+            color: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        .room-actions .book-now:hover {
+            background: linear-gradient(135deg, #ca6f1e, #d68910);
+            transform: translateY(-2px);
+        }
+
         /* Modal */
         .modal {
             display: none;
@@ -257,6 +295,8 @@
             height: 100%;
             overflow: auto;
             background-color: rgba(0,0,0,0.4);
+            align-items: center;
+            justify-content: center;
         }
 
         .modal-content {
@@ -358,6 +398,7 @@
             text-decoration: underline;
         }
 
+        /* Responsive tweaks */
         @media screen and (max-width: 768px) {
             .activity, .activity.reverse {
                 flex-direction: column;
@@ -382,86 +423,86 @@
                 margin-bottom: 10px;
             }
         }
-        .room-actions {
-    margin-top: 15px;
-    display: flex;
-    gap: 15px; /* space between buttons */
-}
 
-.room-actions button {
-    padding: 12px 20px;
-    font-size: 16px;
-    border: none;
-    border-radius: 30px; /* rounded buttons */
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-weight: bold;
-}
+        /* Room ratings */
+        .rating {
+            font-weight: bold;
+            margin-top: 5px;
+        }
 
-/* Availability Button */
-.room-actions .availability {
-    background: linear-gradient(135deg, #2980b9, #3498db);
-    color: #fff;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-}
-.room-actions .availability:hover {
-    background: linear-gradient(135deg, #1c5985, #2471a3);
-    transform: translateY(-2px);
-}
+        /* Testimonials */
+        #testimonials {
+            background: #f8f8f8;
+            padding: 40px 5%;
+            text-align: center;
+        }
 
-/* Book Now Button */
-.room-actions .book-now {
-    background: linear-gradient(135deg, #e67e22, #f39c12);
-    color: #fff;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-}
-.room-actions .book-now:hover {
-    background: linear-gradient(135deg, #ca6f1e, #d68910);
-    transform: translateY(-2px);
-}
-/* Modal Form Styling */
-.modal-content form {
-    text-align: left;
-}
+        #testimonials h2 {
+            margin-bottom: 30px;
+        }
 
-.modal-content label {
-    display: block;
-    margin: 8px 0 4px;
-    font-weight: bold;
-}
+        .testimonial {
+            margin-bottom: 20px;
+            font-style: italic;
+        }
 
-.modal-content input {
-    width: 100%;
-    padding: 8px 10px;
-    margin-bottom: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 14px;
-    box-sizing: border-box;
-}
-/* Make the "Coming Soon" box tiny and auto-size */
-#comingSoonModal .modal-content {
-    position: relative;          /* for the × button */
-    display: inline-block;       /* shrink to fit content */
-    width: fit-content !important;
-    max-width: 320px !important; /* cap width on larger screens */
-    min-width: 0;
-    padding: 16px 20px;
-    text-align: center;
-    box-sizing: border-box;
-}
+        .testimonial p:last-child {
+            font-style: normal;
+            font-weight: bold;
+            margin-top: 5px;
+        }
 
-/* Tighten spacing inside the small box */
-#comingSoonModal .modal-content h3 { margin: 0 0 8px; }
-#comingSoonModal .modal-content p  { margin: 0; }
+        /* Map */
+        #map {
+            padding: 40px 5%;
+        }
 
-/* Ensure the overlay centers the small box nicely */
-#comingSoonModal.modal {
-    display: none;               /* remains hidden until opened */
-    align-items: center;
-    justify-content: center;
-}
+        #map h2 {
+            margin-bottom: 20px;
+        }
+        #testimonials {
+            background: #f8f8f8;
+            padding: 40px 5%;
+            text-align: center;
+        }
 
+        #testimonials h2 {
+            margin-bottom: 30px;
+            font-size: 32px;
+            color: #333;
+        }
+
+        .testimonial-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            overflow: hidden;
+        }
+
+        .testimonial-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .testimonial-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .testimonial-box p {
+            font-style: italic;
+            color: #555;
+        }
+
+        .testimonial-box .author {
+            font-style: normal;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #333;
+        }
     </style>
 </head>
 <body>
@@ -485,7 +526,7 @@
         </div>
     </header>
 
-    <!-- Image Slider -->
+    <!-- Slider Section -->
     <section class="slider">
         <div class="slides">
             <div class="slide"><img src="https://images.pexels.com/photos/261101/pexels-photo-261101.jpeg" alt="Pool"></div>
@@ -512,6 +553,7 @@
             <div class="text">
                 <h3>1. Pool</h3>
                 <p>Indulge in relaxation at our infinity pool, offering breathtaking views of the surrounding mountains. Perfect for a refreshing swim or lounging under the sun.</p>
+                <p><strong>Timing:</strong> 6 AM – 8 PM</p>
             </div>
             <img src="https://images.pexels.com/photos/261101/pexels-photo-261101.jpeg" alt="Pool">
         </div>
@@ -519,6 +561,7 @@
             <div class="text">
                 <h3>2. Bar</h3>
                 <p>Unwind at our rooftop bar with a selection of signature cocktails and fine wines, accompanied by stunning sunset views over the valley.</p>
+                <p><strong>Timing:</strong> 4 PM – 11 PM</p>
             </div>
             <img src="https://images.pexels.com/photos/1307698/pexels-photo-1307698.jpeg" alt="Bar">
         </div>
@@ -526,6 +569,7 @@
             <div class="text">
                 <h3>3. Trekking</h3>
                 <p>Embark on guided trekking adventures through nearby hills and forests, exploring the natural beauty and wildlife of the region.</p>
+                <p><strong>Timing:</strong> 6 AM – 5 PM</p>
             </div>
             <img src="https://images.pexels.com/photos/1666021/pexels-photo-1666021.jpeg" alt="Trekking">
         </div>
@@ -533,6 +577,7 @@
             <div class="text">
                 <h3>4. Spa</h3>
                 <p>Rejuvenate your body and mind with our spa treatments, featuring traditional Nepali therapies and modern wellness techniques.</p>
+                <p><strong>Timing:</strong> 8 AM – 8 PM</p>
             </div>
             <img src="https://images.pexels.com/photos/6628820/pexels-photo-6628820.jpeg" alt="Spa">
         </div>
@@ -540,123 +585,153 @@
             <div class="text">
                 <h3>5. Dining</h3>
                 <p>Savor gourmet dining experiences with a fusion of local Nepali cuisine and international flavors, using fresh ingredients from our organic gardens.</p>
+                <p><strong>Timing:</strong> 7 AM – 10 PM</p>
             </div>
             <img src="https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg" alt="Dining">
         </div>
     </section>
-<!-- Rooms Section -->
-<section id="rooms">
-    <h2>Rooms</h2>
 
-    <!-- Deluxe Room -->
-    <div class="activity">
-        <div class="text">
-            <h3>Deluxe Room</h3>
-            <p>Spacious and elegant room with modern amenities, perfect for couples or solo travelers seeking comfort and luxury.</p>
-            <ul class="features">
-                <li>Free WiFi</li>
-                <li>Complimentary Breakfast</li>
-                <li>Air Conditioning</li>
-                <li>Room Service</li>
-            </ul>
-            <p class="price">From NPR 15,000 / night</p>
-            <div class="room-actions">
-                <button class="availability" onclick="openAvailability('Deluxe Room')">Check Availability</button>
-                <button class="book-now" onclick="openComingSoon('Deluxe Room')">Book Now</button>
-            </div>
-        </div>
-        <img src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg" alt="Deluxe Room">
-    </div>
+    <!-- Rooms Section -->
+    <section id="rooms">
+        <h2>Rooms</h2>
 
-    <!-- Deluxe Triple Room -->
-    <div class="activity reverse">
-        <div class="text">
-            <h3>Deluxe Triple Room</h3>
-            <p>Comfortable room designed for three guests, featuring extra bedding and ample space for a relaxing stay.</p>
-            <ul class="features">
-                <li>Free WiFi</li>
-                <li>Complimentary Breakfast</li>
-                <li>Private Balcony</li>
-                <li>Flat-Screen TV</li>
-            </ul>
-            <p class="price">From NPR 18,000 / night</p>
-            <div class="room-actions">
-                <button class="availability" onclick="openAvailability('Deluxe Triple Room')">Check Availability</button>
-                <button class="book-now" onclick="openComingSoon('Deluxe Triple Room')">Book Now</button>
+        <!-- Deluxe Room -->
+        <div class="activity">
+            <div class="text">
+                <h3>Deluxe Room</h3>
+                <p>Spacious and elegant room with modern amenities, perfect for couples or solo travelers seeking comfort and luxury.</p>
+                <ul class="features">
+                    <li>Free WiFi</li>
+                    <li>Complimentary Breakfast</li>
+                    <li>Air Conditioning</li>
+                    <li>Room Service</li>
+                </ul>
+                <p class="price">From NPR 15,000 / night</p>
+                <p class="rating">Rating: ⭐⭐⭐⭐☆</p>
+                <div class="room-actions">
+                    <button class="availability" onclick="openAvailability('Deluxe Room')">Check Availability</button>
+                    <button class="book-now" onclick="openComingSoon('Deluxe Room')">Book Now</button>
+                </div>
             </div>
+            <img src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg" alt="Deluxe Room">
         </div>
-        <img src="https://images.pexels.com/photos/271619/pexels-photo-271619.jpeg" alt="Deluxe Triple Room">
-    </div>
 
-    <!-- King Room -->
-    <div class="activity">
-        <div class="text">
-            <h3>King Room</h3>
-            <p>Luxurious room with a king-sized bed, offering supreme comfort and stunning views of the resort grounds.</p>
-            <ul class="features">
-                <li>Mountain View</li>
-                <li>King-Sized Bed</li>
-                <li>Jacuzzi</li>
-                <li>Mini Bar</li>
-            </ul>
-            <p class="price">From NPR 20,000 / night</p>
-            <div class="room-actions">
-                <button class="availability" onclick="openAvailability('King Room')">Check Availability</button>
-                <button class="book-now" onclick="openComingSoon('King Room')">Book Now</button>
+        <!-- Deluxe Triple Room -->
+        <div class="activity reverse">
+            <div class="text">
+                <h3>Deluxe Triple Room</h3>
+                <p>Comfortable room designed for three guests, featuring extra bedding and ample space for a relaxing stay.</p>
+                <ul class="features">
+                    <li>Free WiFi</li>
+                    <li>Complimentary Breakfast</li>
+                    <li>Private Balcony</li>
+                    <li>Flat-Screen TV</li>
+                </ul>
+                <p class="price">From NPR 18,000 / night</p>
+                <p class="rating">Rating: ⭐⭐⭐⭐☆</p>
+                <div class="room-actions">
+                    <button class="availability" onclick="openAvailability('Deluxe Triple Room')">Check Availability</button>
+                    <button class="book-now" onclick="openComingSoon('Deluxe Triple Room')">Book Now</button>
+                </div>
             </div>
+            <img src="https://images.pexels.com/photos/271619/pexels-photo-271619.jpeg" alt="Deluxe Triple Room">
         </div>
-        <img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg" alt="King Room">
-    </div>
 
-    <!-- Standard Room -->
-    <div class="activity reverse">
-        <div class="text">
-            <h3>Standard Room</h3>
-            <p>Affordable and cozy room with all essential amenities for a pleasant stay.</p>
-            <ul class="features">
-                <li>Free WiFi</li>
-                <li>Complimentary Tea/Coffee</li>
-                <li>24/7 Front Desk</li>
-                <li>Housekeeping</li>
-            </ul>
-            <p class="price">From NPR 10,000 / night</p>
-            <div class="room-actions">
-                <button class="availability" onclick="openAvailability('Standard Room')">Check Availability</button>
-                <button class="book-now" onclick="openComingSoon('Standard Room')">Book Now</button>
+        <!-- King Room -->
+        <div class="activity">
+            <div class="text">
+                <h3>King Room</h3>
+                <p>Luxurious room with a king-sized bed, offering supreme comfort and stunning views of the resort grounds.</p>
+                <ul class="features">
+                    <li>Mountain View</li>
+                    <li>King-Sized Bed</li>
+                    <li>Jacuzzi</li>
+                    <li>Mini Bar</li>
+                </ul>
+                <p class="price">From NPR 20,000 / night</p>
+                <p class="rating">Rating: ⭐⭐⭐⭐⭐</p>
+                <div class="room-actions">
+                    <button class="availability" onclick="openAvailability('King Room')">Check Availability</button>
+                    <button class="book-now" onclick="openComingSoon('King Room')">Book Now</button>
+                </div>
             </div>
+            <img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg" alt="King Room">
         </div>
-        <img src="https://images.pexels.com/photos/2467285/pexels-photo-2467285.jpeg" alt="Standard Room">
+
+        <!-- Standard Room -->
+        <div class="activity reverse">
+            <div class="text">
+                <h3>Standard Room</h3>
+                <p>Affordable and cozy room with all essential amenities for a pleasant stay.</p>
+                <ul class="features">
+                    <li>Free WiFi</li>
+                    <li>Complimentary Tea/Coffee</li>
+                    <li>24/7 Front Desk</li>
+                    <li>Housekeeping</li>
+                </ul>
+                <p class="price">From NPR 10,000 / night</p>
+                <p class="rating">Rating: ⭐⭐⭐⭐☆</p>
+                <div class="room-actions">
+                    <button class="availability" onclick="openAvailability('Standard Room')">Check Availability</button>
+                    <button class="book-now" onclick="openComingSoon('Standard Room')">Book Now</button>
+                </div>
+            </div>
+            <img src="https://images.pexels.com/photos/2467285/pexels-photo-2467285.jpeg" alt="Standard Room">
+        </div>
+    </section>
+<!-- Testimonials Section -->
+<section id="testimonials">
+    <h2>Guest Testimonials</h2>
+    <div class="testimonial-container">
+        <div class="testimonial-box">
+            <p>"Amazing resort with stunning views and excellent service. Highly recommend!"</p>
+            <p class="author">- Sita M.</p>
+        </div>
+        <div class="testimonial-box">
+            <p>"The spa and trekking activities were top-notch. A perfect getaway."</p>
+            <p class="author">- Raj P.</p>
+        </div>
+        <div class="testimonial-box">
+            <p>"Loved the room and hospitality. Will visit again!"</p>
+            <p class="author">- Anil K.</p>
+        </div>
+        <div class="testimonial-box">
+            <p>"Food and ambiance were excellent. Felt like home!"</p>
+            <p class="author">- Maya T.</p>
+        </div>
     </div>
 </section>
 
-<!-- Availability Modal -->
-<div id="availabilityModal" class="modal">
-    <div class="modal-content">
-        <span class="close" onclick="closeModal('availabilityModal')">&times;</span>
-        <h3 id="availabilityTitle">Check Availability</h3>
-        <form>
-            <label for="checkin">Check-in Date:</label>
-            <input type="date" id="checkin" required><br><br>
+    <!-- Map Section -->
+    <section id="map">
+        <h2>Location</h2>
+        <iframe src="https://maps.google.com/maps?q=dakshinkali%20resort&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </section>
 
-            <label for="checkout">Check-out Date:</label>
-            <input type="date" id="checkout" required><br><br>
-
-            <button type="submit" class="submit-btn">Check Availability</button>
-        </form>
+    <!-- Modals -->
+    <div id="availabilityModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('availabilityModal')">&times;</span>
+            <h3 id="availabilityTitle">Check Availability</h3>
+            <form>
+                <label for="checkin">Check-in Date:</label>
+                <input type="date" id="checkin" required>
+                <label for="checkout">Check-out Date:</label>
+                <input type="date" id="checkout" required>
+                <button type="submit">Check Availability</button>
+            </form>
+        </div>
     </div>
-</div>
 
-<!-- Coming Soon Modal -->
-<div id="comingSoonModal" class="modal">
-    <div class="modal-content small">
-        <span class="close" onclick="closeModal('comingSoonModal')">&times;</span>
-        <h3 id="comingSoonTitle">Booking Feature</h3>
-        <p>This feature is <strong>coming soon</strong>. Stay tuned!</p>
+    <div id="comingSoonModal" class="modal">
+        <div class="modal-content small">
+            <span class="close" onclick="closeModal('comingSoonModal')">&times;</span>
+            <h3 id="comingSoonTitle">Booking Feature</h3>
+            <p>This feature is <strong>coming soon</strong>. Stay tuned!</p>
+        </div>
     </div>
-</div>
 
-
-    <!-- Footer Section -->
+    <!-- Footer -->
     <footer>
         <div class="hotel-info">
             <p>Dakshinkali Resort</p>
@@ -677,52 +752,21 @@
         </div>
     </footer>
 
-    <!-- Availability Modal -->
-    <div id="availability-modal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <h2>Check Availability</h2>
-            <form>
-                <label for="checkin">Check-in Date:</label>
-                <input type="date" id="checkin" required>
-                <label for="checkout">Check-out Date:</label>
-                <input type="date" id="checkout" required>
-                <label for="visitors">Number of Visitors:</label>
-                <input type="number" id="visitors" min="1" required>
-                <button type="submit">Submit</button>
-            </form>
-        </div>
-    </div>
-
+    <!-- Scripts -->
     <script>
+        const testimonialContainer = document.querySelector('.testimonial-container');
+        let scrollAmount = 0;
 
-function openAvailability(roomName) {
-    document.getElementById("availabilityModal").style.display = "flex";
-    document.getElementById("availabilityTitle").innerText = "Check Availability – " + roomName;
-}
-
-function openComingSoon(roomName) {
-    document.getElementById("comingSoonModal").style.display = "flex";
-    document.getElementById("comingSoonTitle").innerText = "Booking – " + roomName;
-}
-
-function closeModal(id) {
-    document.getElementById(id).style.display = "none";
-}
-
-// Close modal if clicked outside content
-window.onclick = function(event) {
-    const modals = document.querySelectorAll(".modal");
-    modals.forEach(modal => {
-        if (event.target === modal) {
-            modal.style.display = "none";
-        }
-    });
-}
-
-
-
-        // Header Menu Toggle
+        setInterval(() => {
+            const maxScroll = testimonialContainer.scrollWidth - testimonialContainer.clientWidth;
+            scrollAmount += 1;
+            if (scrollAmount > maxScroll) scrollAmount = 0;
+            testimonialContainer.scrollTo({
+                left: scrollAmount,
+                behavior: 'smooth'
+            });
+        }, 50);
+        // Hamburger menu
         const hamburger = document.querySelector('.hamburger');
         const navMenu = document.querySelector('nav ul');
 
@@ -731,7 +775,7 @@ window.onclick = function(event) {
             navMenu.classList.toggle('active');
         });
 
-        // Slider Functionality
+        // Slider
         let slideIndex = 0;
         const slides = document.querySelector('.slides');
         const prev = document.querySelector('.prev');
@@ -743,40 +787,39 @@ window.onclick = function(event) {
             slides.style.transform = `translateX(-${slideIndex * (100 / 6)}%)`;
         }
 
-        prev.addEventListener('click', () => {
-            slideIndex--;
-            showSlide(slideIndex);
-        });
+        prev.addEventListener('click', () => { slideIndex--; showSlide(slideIndex); });
+        next.addEventListener('click', () => { slideIndex++; showSlide(slideIndex); });
 
-        next.addEventListener('click', () => {
-            slideIndex++;
-            showSlide(slideIndex);
-        });
+        setInterval(() => { slideIndex++; showSlide(slideIndex); }, 4000);
 
-        // Auto slide
-        setInterval(() => {
-            slideIndex++;
-            showSlide(slideIndex);
-        }, 4000);
+        // Modals
+        function openAvailability(roomName) {
+            document.getElementById("availabilityModal").style.display = "flex";
+            document.getElementById("availabilityTitle").innerText = "Check Availability – " + roomName;
+        }
 
-        // Modal Functionality
-        const modal = document.querySelector('#availability-modal');
+        function openComingSoon(roomName) {
+            document.getElementById("comingSoonModal").style.display = "flex";
+            document.getElementById("comingSoonTitle").innerText = "Booking – " + roomName;
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll(".modal");
+            modals.forEach(modal => {
+                if (event.target === modal) modal.style.display = "none";
+            });
+        }
+
+        // Availability link
         const availabilityLink = document.querySelector('#availability-link');
-        const closeBtn = document.querySelector('.close');
-
+        const modal = document.getElementById('availabilityModal');
         availabilityLink.addEventListener('click', (e) => {
             e.preventDefault();
-            modal.style.display = 'block';
-        });
-
-        closeBtn.addEventListener('click', () => {
-            modal.style.display = 'none';
-        });
-
-        window.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.style.display = 'none';
-            }
+            modal.style.display = 'flex';
         });
     </script>
 </body>
