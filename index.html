@@ -382,6 +382,86 @@
                 margin-bottom: 10px;
             }
         }
+        .room-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 15px; /* space between buttons */
+}
+
+.room-actions button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px; /* rounded buttons */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+/* Availability Button */
+.room-actions .availability {
+    background: linear-gradient(135deg, #2980b9, #3498db);
+    color: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+.room-actions .availability:hover {
+    background: linear-gradient(135deg, #1c5985, #2471a3);
+    transform: translateY(-2px);
+}
+
+/* Book Now Button */
+.room-actions .book-now {
+    background: linear-gradient(135deg, #e67e22, #f39c12);
+    color: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+.room-actions .book-now:hover {
+    background: linear-gradient(135deg, #ca6f1e, #d68910);
+    transform: translateY(-2px);
+}
+/* Modal Form Styling */
+.modal-content form {
+    text-align: left;
+}
+
+.modal-content label {
+    display: block;
+    margin: 8px 0 4px;
+    font-weight: bold;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+/* Make the "Coming Soon" box tiny and auto-size */
+#comingSoonModal .modal-content {
+    position: relative;          /* for the × button */
+    display: inline-block;       /* shrink to fit content */
+    width: fit-content !important;
+    max-width: 320px !important; /* cap width on larger screens */
+    min-width: 0;
+    padding: 16px 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Tighten spacing inside the small box */
+#comingSoonModal .modal-content h3 { margin: 0 0 8px; }
+#comingSoonModal .modal-content p  { margin: 0; }
+
+/* Ensure the overlay centers the small box nicely */
+#comingSoonModal.modal {
+    display: none;               /* remains hidden until opened */
+    align-items: center;
+    justify-content: center;
+}
+
     </style>
 </head>
 <body>
@@ -464,39 +544,117 @@
             <img src="https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg" alt="Dining">
         </div>
     </section>
+<!-- Rooms Section -->
+<section id="rooms">
+    <h2>Rooms</h2>
 
-    <!-- Rooms Section -->
-    <section id="rooms">
-        <h2>Rooms</h2>
-        <div class="activity">
-            <div class="text">
-                <h3>Deluxe Room</h3>
-                <p>Spacious and elegant room with modern amenities, perfect for couples or solo travelers seeking comfort and luxury.</p>
+    <!-- Deluxe Room -->
+    <div class="activity">
+        <div class="text">
+            <h3>Deluxe Room</h3>
+            <p>Spacious and elegant room with modern amenities, perfect for couples or solo travelers seeking comfort and luxury.</p>
+            <ul class="features">
+                <li>Free WiFi</li>
+                <li>Complimentary Breakfast</li>
+                <li>Air Conditioning</li>
+                <li>Room Service</li>
+            </ul>
+            <p class="price">From NPR 15,000 / night</p>
+            <div class="room-actions">
+                <button class="availability" onclick="openAvailability('Deluxe Room')">Check Availability</button>
+                <button class="book-now" onclick="openComingSoon('Deluxe Room')">Book Now</button>
             </div>
-            <img src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg" alt="Deluxe Room">
         </div>
-        <div class="activity reverse">
-            <div class="text">
-                <h3>Deluxe Triple Room</h3>
-                <p>Comfortable room designed for three guests, featuring extra bedding and ample space for a relaxing stay.</p>
+        <img src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg" alt="Deluxe Room">
+    </div>
+
+    <!-- Deluxe Triple Room -->
+    <div class="activity reverse">
+        <div class="text">
+            <h3>Deluxe Triple Room</h3>
+            <p>Comfortable room designed for three guests, featuring extra bedding and ample space for a relaxing stay.</p>
+            <ul class="features">
+                <li>Free WiFi</li>
+                <li>Complimentary Breakfast</li>
+                <li>Private Balcony</li>
+                <li>Flat-Screen TV</li>
+            </ul>
+            <p class="price">From NPR 18,000 / night</p>
+            <div class="room-actions">
+                <button class="availability" onclick="openAvailability('Deluxe Triple Room')">Check Availability</button>
+                <button class="book-now" onclick="openComingSoon('Deluxe Triple Room')">Book Now</button>
             </div>
-            <img src="https://images.pexels.com/photos/271619/pexels-photo-271619.jpeg" alt="Deluxe Triple Room">
         </div>
-        <div class="activity">
-            <div class="text">
-                <h3>King Room</h3>
-                <p>Luxurious room with a king-sized bed, offering supreme comfort and stunning views of the resort grounds.</p>
+        <img src="https://images.pexels.com/photos/271619/pexels-photo-271619.jpeg" alt="Deluxe Triple Room">
+    </div>
+
+    <!-- King Room -->
+    <div class="activity">
+        <div class="text">
+            <h3>King Room</h3>
+            <p>Luxurious room with a king-sized bed, offering supreme comfort and stunning views of the resort grounds.</p>
+            <ul class="features">
+                <li>Mountain View</li>
+                <li>King-Sized Bed</li>
+                <li>Jacuzzi</li>
+                <li>Mini Bar</li>
+            </ul>
+            <p class="price">From NPR 20,000 / night</p>
+            <div class="room-actions">
+                <button class="availability" onclick="openAvailability('King Room')">Check Availability</button>
+                <button class="book-now" onclick="openComingSoon('King Room')">Book Now</button>
             </div>
-            <img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg" alt="King Room">
         </div>
-        <div class="activity reverse">
-            <div class="text">
-                <h3>Standard Room</h3>
-                <p>Affordable and cozy room with all essential amenities for a pleasant stay.</p>
+        <img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg" alt="King Room">
+    </div>
+
+    <!-- Standard Room -->
+    <div class="activity reverse">
+        <div class="text">
+            <h3>Standard Room</h3>
+            <p>Affordable and cozy room with all essential amenities for a pleasant stay.</p>
+            <ul class="features">
+                <li>Free WiFi</li>
+                <li>Complimentary Tea/Coffee</li>
+                <li>24/7 Front Desk</li>
+                <li>Housekeeping</li>
+            </ul>
+            <p class="price">From NPR 10,000 / night</p>
+            <div class="room-actions">
+                <button class="availability" onclick="openAvailability('Standard Room')">Check Availability</button>
+                <button class="book-now" onclick="openComingSoon('Standard Room')">Book Now</button>
             </div>
-            <img src="https://images.pexels.com/photos/2467285/pexels-photo-2467285.jpeg" alt="Standard Room">
         </div>
-    </section>
+        <img src="https://images.pexels.com/photos/2467285/pexels-photo-2467285.jpeg" alt="Standard Room">
+    </div>
+</section>
+
+<!-- Availability Modal -->
+<div id="availabilityModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('availabilityModal')">&times;</span>
+        <h3 id="availabilityTitle">Check Availability</h3>
+        <form>
+            <label for="checkin">Check-in Date:</label>
+            <input type="date" id="checkin" required><br><br>
+
+            <label for="checkout">Check-out Date:</label>
+            <input type="date" id="checkout" required><br><br>
+
+            <button type="submit" class="submit-btn">Check Availability</button>
+        </form>
+    </div>
+</div>
+
+<!-- Coming Soon Modal -->
+<div id="comingSoonModal" class="modal">
+    <div class="modal-content small">
+        <span class="close" onclick="closeModal('comingSoonModal')">&times;</span>
+        <h3 id="comingSoonTitle">Booking Feature</h3>
+        <p>This feature is <strong>coming soon</strong>. Stay tuned!</p>
+    </div>
+</div>
+
 
     <!-- Footer Section -->
     <footer>
@@ -537,6 +695,33 @@
     </div>
 
     <script>
+
+function openAvailability(roomName) {
+    document.getElementById("availabilityModal").style.display = "flex";
+    document.getElementById("availabilityTitle").innerText = "Check Availability – " + roomName;
+}
+
+function openComingSoon(roomName) {
+    document.getElementById("comingSoonModal").style.display = "flex";
+    document.getElementById("comingSoonTitle").innerText = "Booking – " + roomName;
+}
+
+function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+// Close modal if clicked outside content
+window.onclick = function(event) {
+    const modals = document.querySelectorAll(".modal");
+    modals.forEach(modal => {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    });
+}
+
+
+
         // Header Menu Toggle
         const hamburger = document.querySelector('.hamburger');
         const navMenu = document.querySelector('nav ul');
